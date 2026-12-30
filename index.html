@@ -1,36 +1,74 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="oled">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Metro Atlas: an explorer for the Metropolitan Prestige Index</title>
-<meta name="description" content="Re-weight the Metropolitan Prestige Index, compare 51 metros, and browse 5,158 skyscrapers, 638 luxury hotels and community votes. Built on Metroportal open data.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='14' width='6' height='16' fill='%2314213D'/><rect x='11' y='4' width='7' height='26' fill='%23F2A541'/><rect x='20' y='10' width='9' height='20' fill='%2314213D'/></svg>">
+<meta name="description" content="Re-weight the Metropolitan Prestige Index, compare 51 metros, and browse 5,158 skyscrapers, 638 hotels and community votes. Built on Metroportal open data.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Metro Atlas">
+<meta property="og:description" content="Rebuild the world city ranking with your own weights. 51 metros, 5,158 skyscrapers, open data.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23000'/><rect x='6' y='15' width='5' height='11' fill='%23ededef'/><rect x='13' y='6' width='6' height='20' fill='%237ba7e1'/><rect x='21' y='11' width='5' height='15' fill='%23ededef'/></svg>">
+<script>
+  // Apply saved appearance before first paint to avoid a flash.
+  (function () {
+    var d = document.documentElement, s = localStorage;
+    var t = s.getItem("theme");
+    if (t === "dark") t = "oled";
+    d.dataset.theme = t || "oled";
+    if (s.getItem("accent")) d.dataset.accent = s.getItem("accent");
+    if (s.getItem("reduceMotion") === "1") d.setAttribute("data-reduce-motion", "");
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://upload.wikimedia.org">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="brand" href="#/">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="14" width="6" height="16"/><rect class="lit" x="11" y="4" width="7" height="26"/><rect x="20" y="10" width="9" height="20"/></svg>
-    Metro Atlas
+  <a class="brand" href="#/" aria-label="Metro Atlas home">
+    <svg viewBox="0 0 22 22" aria-hidden="true"><rect x="2" y="9" width="5" height="12" rx="1"/><rect class="lit" x="8.5" y="2" width="5" height="19" rx="1"/><rect x="15" y="6" width="5" height="15" rx="1"/></svg>
+    <b>Metro Atlas</b>
   </a>
   <nav aria-label="Sections">
-    <a href="#/">Ranking</a>
-    <a href="#/compare">Compare</a>
-    <a href="#/towers">Towers</a>
-    <a href="#/hotels">Hotels</a>
-    <a href="#/votes">Votes</a>
-    <a href="#/data">Data</a>
+    <a href="#/"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Rankings</span></a>
+    <a href="#/compare"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></svg><span>Compare</span></a>
+    <a href="#/towers"><svg viewBox="0 0 24 24"><path d="M6 21V8l4-4v17M10 21V9h5v12M15 21V12h3v9M3 21h18"/></svg><span>Towers</span></a>
+    <a href="#/hotels"><svg viewBox="0 0 24 24"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 11.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg><span>Hotels</span></a>
+    <a href="#/votes"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span>Votes</span></a>
+    <a href="#/data"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="2.5"/><path d="M4 5.5v13c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-13M4 12c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5"/></svg><span>Data</span></a>
   </nav>
-  <button class="theme" id="theme" type="button" aria-label="Switch colour theme"></button>
+  <div class="settings-wrap">
+    <button class="icon-btn" id="settings-btn" type="button" aria-label="Appearance settings" aria-expanded="false" aria-controls="settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+    <div class="settings" id="settings" role="dialog" aria-label="Appearance">
+      <h2>Appearance</h2>
+      <div class="lbl">Theme</div>
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-theme-btn="oled">OLED</button><button type="button" data-theme-btn="graphite">Graphite</button><button type="button" data-theme-btn="light">Light</button>
+      </div>
+      <div class="lbl">Accent colour</div>
+      <div class="swatches" role="group" aria-label="Accent colour">
+        <button type="button" data-accent-btn="" style="background:#7ba7e1" aria-label="Blue"></button>
+        <button type="button" data-accent-btn="violet" style="background:#a58bf0" aria-label="Violet"></button>
+        <button type="button" data-accent-btn="teal" style="background:#4fc1b0" aria-label="Teal"></button>
+        <button type="button" data-accent-btn="green" style="background:#52b788" aria-label="Green"></button>
+        <button type="button" data-accent-btn="amber" style="background:#e6ad49" aria-label="Amber"></button>
+        <button type="button" data-accent-btn="rose" style="background:#ee6b9a" aria-label="Rose"></button>
+      </div>
+      <label class="toggle">Reduce motion <input type="checkbox" id="rm"></label>
+    </div>
+  </div>
 </header>
-<main id="main" tabindex="-1"><p class="loading">Loading the index…</p></main>
+<main id="main" tabindex="-1">
+  <div class="page-head"><div style="width:100%"><div class="skel ph" style="height:2.4rem;width:min(520px,80%)"></div><div class="skel ph" style="width:min(640px,90%)"></div><div class="skel ph" style="height:320px;border-radius:14px;margin-top:1.4rem"></div></div></div>
+</main>
 <footer class="foot">
-  <p>Metro Atlas is an independent explorer. It is not affiliated with Metroportal. Index data © Metroportal, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; Community catalogue <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, mostly adapted from Wikipedia. Data reshaped for this site; see <a href="#/data">Data and licences</a>. Photos from Wikimedia Commons under their own licences.</p>
+  <p>Metro Atlas is an independent explorer and is not affiliated with Metroportal. Index data © Metroportal, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Community catalogue <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, mostly adapted from Wikipedia. Data reshaped for this site. Photos from Wikimedia Commons under their own licences, credited where they appear. <a href="#/data">Data and licences</a>.</p>
 </footer>
 <div class="modal" id="modal" hidden><div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="close" type="button" aria-label="Close">×</button><div class="modal-body"></div></div></div>
 <script src="js/app.js"></script>

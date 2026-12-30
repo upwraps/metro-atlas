@@ -11,8 +11,10 @@ The original repository publishes the data as CSV and JSON files. This site make
 - **Hotels**: 638 hotels and 57 brands, filterable by metro, tier and brand.
 - **Community votes** with support bars and photos.
 - **Downloads** of the main CSV files, plus licences and credits.
+- **Photos everywhere:** every metro and a few hundred towers have a photo, credited with author and licence.
+- **Appearance:** OLED, Graphite and Light themes with six accent colours, matching the Metroportal research site, plus a reduce-motion switch.
 
-The site is plain HTML, CSS and JavaScript with no build step and no tracking. It has light and dark themes and works on mobile.
+The site is plain HTML, CSS and JavaScript with no build step and no tracking. Page changes use smooth view transitions, images fade in as they load, and it works on mobile.
 
 ## Updating the data
 
@@ -22,6 +24,8 @@ python tools/build_data.py /tmp/mp .
 ```
 
 This regenerates `data/*.json`, `images/` and `raw/`.
+
+`data/wiki-images.json` lists extra photos: the lead images of the matching Wikipedia articles, kept only when the Commons file is under a CC or public-domain licence. `tools/fetch_images.py` rebuilds it. Wikimedia throttles anonymous scripts, so run it slowly or from a browser session.
 
 ## Run locally
 
@@ -37,6 +41,7 @@ Metro Atlas is an independent project. It is not affiliated with Metroportal.
 
 - Index data © Metroportal, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit: Metroportal, Metropolitan Prestige Index, https://mp.vstxx.com/.
 - Community catalogue data (towers, hotels, cities) is under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), mostly adapted from Wikipedia. The reshaped copies in `data/` are shared under the same licence.
-- Photos come from Wikimedia Commons, each under its own licence, listed in `images/credits.csv`.
+- Photos come from Wikimedia Commons, each under its own licence: mirror copies are listed in `images/credits.csv`, the rest in `data/wiki-images.json` and are shown from Wikimedia's servers. Every photo is credited where it appears.
+- The colour themes follow the Metroportal research site; Metro Atlas uses its own name and logo.
 - The data was reshaped into compact bundles for this site. Custom rankings are recomputed from the published category scores.
 - Site code (HTML, CSS, JS, `tools/`) is under the MIT licence.
