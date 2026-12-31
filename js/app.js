@@ -733,6 +733,8 @@
         <div><dt>Photos</dt><dd>${nf.format(Object.keys(LOCAL).length + Object.keys(WIKI).length)}</dd></div>
       </dl>
       <h2>Download</h2>
+      <p>Get the whole site as one zip (about 45 MB, with every photo and data file). Unzip it, run <code>python -m http.server</code> in the folder, then open <code>http://localhost:8000</code>.</p>
+      <p><a class="btn" href="https://github.com/upwraps/metro-atlas/releases/latest/download/metro-atlas.zip">Download Metro Atlas (.zip)</a></p>
       <div class="tbl-wrap"><table><thead><tr><th>Dataset</th><th>File</th><th>Licence</th></tr></thead><tbody>
         ${files.map(([n, f, l]) => `<tr><td>${esc(n)}</td><td><a href="${esc(f)}" download>${esc(f.split("/").pop())}</a></td><td>${esc(l)}</td></tr>`).join("")}
       </tbody></table></div>
