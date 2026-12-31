@@ -745,7 +745,7 @@
       <p>Photos come from Wikimedia Commons. Some are copies from the Metroportal mirror; the rest are the lead photos of the matching Wikipedia articles, shown from Wikimedia’s servers. Only files under a Creative Commons or public-domain licence are used. Each photo is credited where it appears, with its author, licence and file page.</p>
       <p>Changes made here: the data was reshaped into compact bundles. Custom rankings are recomputed in your browser from the published category scores; with the official weights the published ranking is shown. Third-party figures belong to their original publishers, named in the evidence files.</p>
       <h2>About this site</h2>
-      <p>Metro Atlas is an independent, unofficial explorer. It is not run by or affiliated with Metroportal; its colour themes follow the Metroportal research site so the two feel familiar side by side. For the official index, methodology and APIs, visit ${ext("https://mp.vstxx.com/", "Metroportal")}. Source code: ${ext("https://github.com/compkrx/metro-atlas", "GitHub")}.</p>`;
+      <p>Metro Atlas is an independent, unofficial explorer. It is not run by or affiliated with Metroportal; its colour themes follow the Metroportal research site so the two feel familiar side by side. For the official index, methodology and APIs, visit ${ext("https://mp.vstxx.com/", "Metroportal")}. Source code: ${ext("https://github.com/upwrapss/metro-atlas", "GitHub")}.</p>`;
   }
 
   function viewNotFound() {
